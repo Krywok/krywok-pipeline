@@ -38,3 +38,18 @@ class MatchWeb:
             return self.fullmatch(
                 r"^https?://(?:www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b(?:[-a-zA-Z0-9()@:%_\+.~#?&//=]*)$"
             )
+
+    class URI(MatchHandler[str, None]):
+        """Validates URIs with arbitrary schemes (e.g., http, https, file, chrome, mailto)."""
+        SUPPORT = (HandlerMode.ROOT, HandlerMode.ITEM)
+
+        ERROR_TEMPLATES = {
+            HandlerMode.ROOT:
+                lambda _:
+                "Invalid URI format (e.g., 'https://example.com', 'file:///path/to/file', 'chrome://settings')."
+        }
+
+        def query(self):
+            return self.fullmatch(
+                r"^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s<>\"{}|\\^`]+$"
+            )
