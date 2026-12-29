@@ -10,6 +10,15 @@
 pip install krywok-pipeline
 ```
 
+## Running the tests
+
+From the repository root, use Python 3.12 or newer. The core tests use
+the standard library and do not require the optional integrations.
+
+```bash
+python -m unittest discover -s tests -v
+```
+
 ## Documentation Setup
 
 ```bash
